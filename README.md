@@ -3,8 +3,7 @@
 > [!NOTE]
 > 文档版本 v1.1 ｜ 对应程序版本 0.13.0-alpha ｜ 最后更新 2026-11-13
 
-Anvil 是一个 .NET 10 + Avalonia 12 的 Windows 系统锻造与修复工具。它**不依赖** sfc.exe、DISM、bcdedit.exe、reg.exe 等系统内置修复工具——所有修复逻辑通过 Win32 API 和内置规则库自实现。
-> 但实际上，Anvil更像一个系统工具箱, 因为它的功能远远超出了它原本应有的范围
+Anvil 是一个 .NET 10 + Avalonia 12 的 Windows 系统锻造与修复工具。它**不依赖** `sfc.exe`、`DISM`、`bcdedit.exe`、`reg.exe` 等系统内置修复工具——所有修复逻辑通过 Win32 API 和内置规则库自实现。
 
 ## 下载与更新
 
@@ -16,7 +15,7 @@ Anvil 是一个 .NET 10 + Avalonia 12 的 Windows 系统锻造与修复工具。
 
 > 这是 Anvil 2.0，较上一代版本重写实现；旧代码仅作参考保留。
 >
-> 说明：主修复路径全部自实现（进程内 P/Invoke + 规则库），仅**离线修复页的 SFC / DISM 兜底**仍会调用系统工具 —— 那是内置扫描修不好时由用户显式触发的最后手段（`OfflineSfcService` 优先走内置扫描，`sfc.exe` 不可用时自动降级）。`DllRepairService` 里曾经残留的 SFC/DISM 调用已于 0.11.0 删除。
+> 说明：主修复路径全部自实现（进程内 P/Invoke + 规则库），仅**离线修复页的 SFC / DISM 兜底**仍会调用系统工具 —— 那是内置扫描修不好时由用户显式触发的最后手段（`OfflineSfcService` 优先走内置扫描，`sfc.exe` 不可用时自动降级）。`DllRepairService` 里曾经残留的 SFC/DISM 调用已于 0.12.1 删除。
 
 ## 核心设计原则
 
@@ -45,6 +44,15 @@ Anvil 是一个 .NET 10 + Avalonia 12 的 Windows 系统锻造与修复工具。
 - **要执行的工具仍取宿主自己那一份**（PE 里的 `regsvr32`），只有「检测与修复的目标」指向目标系统。
 
 > 已知限制：离线的「写回 + 写前备份落在目标盘」尚未在真机 WinPE 环境实测。
+
+## 文档
+
+| 文档 | 内容 |
+|---|---|
+| `docs/00-Overview.md` | 项目定位、技术栈与模块地图 |
+| `docs/CODE_WIKI.md` | 代码手册：各层职责、关键类型与方法 |
+| `docs/10-PluginDevelopment.md` | 插件系统的接口、权限、打包与加载流程 |
+| `对外文档/Anvil 文档合集.html` | 上述文档与更新日志的合并版，浏览器直接打开 |
 
 ## 构建
 
@@ -90,3 +98,11 @@ dotnet run --project src/Anvil.App
 | P/Invoke | `RegLoadKey` 返回值误判为 bool | 正确的 `int` + `Win32Errors.ThrowIfFailed` |
 | 修复引擎 | 调用系统工具 | 完全自实现 |
 | 测试覆盖 | 3 个 | 2600+ 个，覆盖核心修复逻辑 |
+
+## 许可证
+
+本项目当前采用 [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)，全文见仓库根的 `LICENSE`。这是源码可得的非商业许可（source-available），不是 OSI 开源许可证。
+
+- 允许个人学习、研究、实验、爱好项目等非商业用途，以及慈善、教育、科研、公共安全卫生、环保与政府机构的使用；
+- 商业用途须另行取得作者授权；
+- 传播源码或修改版时须附上本许可条款或链接，并保留版权与声明。
